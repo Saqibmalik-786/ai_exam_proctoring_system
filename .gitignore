@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Environment Variables
+.env
+frontend/.env
+
+# Build Outputs
+frontend/dist/
+
+# AI Model Weights (Large binary files)
+*.pt
+
+# OS Files
+.DS_Store
+Thumbs.db
