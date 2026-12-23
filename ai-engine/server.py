@@ -48,14 +48,14 @@ async def detect_phones(file: UploadFile = File(...)):
     raw_boxes = []
 
     # 1. Custom Model (Exam-hall / Wide-angle phones)
-    res_custom = custom_model(frame, conf=0.28, verbose=False)
+    res_custom = custom_model(frame, imgsz=416, conf=0.22, verbose=False)
     for box in res_custom[0].boxes:
         x1, y1, x2, y2 = box.xyxy[0].cpu().numpy().tolist()
         conf = float(box.conf[0])
         raw_boxes.append({"x1": int(x1), "y1": int(y1), "x2": int(x2), "y2": int(y2), "conf": round(conf, 2)})
 
     # 2. General Model (Close-up / Multi-angle phones, Class 67 = cell phone)
-    res_gen = general_model(frame, classes=[67], conf=0.35, verbose=False)
+    res_gen = general_model(frame, classes=[67], imgsz=416, conf=0.28, verbose=False)
     for box in res_gen[0].boxes:
         x1, y1, x2, y2 = box.xyxy[0].cpu().numpy().tolist()
         conf = float(box.conf[0])
